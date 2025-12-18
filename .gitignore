@@ -5,10 +5,10 @@ __pycache__/
 *.pyd
 
 # Cocotb / simulator build
-sim/pattern_tb/sim_build/
-sim/pattern_tb/*.o
-sim/pattern_tb/work-obj*.cf
-sim/pattern_tb/waves.vcd
+sim/*/sim_build/
+sim/*/*.o
+sim/*/work-obj*.cf
+sim/*/waves.vcd
 rtl/generated/*.o
 rtl/generated/work-obj*.cf
 
