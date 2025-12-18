@@ -13,8 +13,8 @@ VHDL_SOURCES = $(shell pwd)/../../rtl/generated/patterns_pkg.vhd \
                $(shell pwd)/../../rtl/generated/patterns_top.vhd
 
 # enable wave output
-WAVES = 1
-SIM_ARGS=--vcd=waves.vcd
+#WAVES = 1
+#SIM_ARGS=--vcd=waves.vcd
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
 
