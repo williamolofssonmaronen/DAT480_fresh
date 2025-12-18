@@ -1,6 +1,6 @@
 <testsuites name="results">
   <testsuite name="all" package="all">
-    <property name="random_seed" value="1766029935" />
-    <testcase name="feed_patterns" classname="axi_tb" file="/home/maronen/git/DAT480/sim/axi_tb/axi_tb.py" lineno="12" time="1.6708416938781738" sim_time_ns="31190.0" ratio_time="18667.23826337204" />
+    <property name="random_seed" value="1766035357" />
+    <testcase name="feed_patterns" classname="axi_tb" file="/home/maronen/git/DAT480/sim/axi_tb/axi_tb.py" lineno="12" time="1.7690832614898682" sim_time_ns="31190.0" ratio_time="17630.600367408784" />
   </testsuite>
 </testsuites>

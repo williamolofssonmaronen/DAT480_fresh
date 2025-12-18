@@ -1,7 +1,7 @@
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge
-from cocotb.types import LogicArray
+from cocotb.types import LogicArray, Range
 
 async def check_match(dut, pattern_index, wait_count):
     for _ in range(wait_count):
@@ -31,13 +31,16 @@ async def feed_patterns(dut):
             bits = line.strip()
             patterns.append(bits)
 
+    data_width = 512
+    throughput = 8
+
     index = 0
     for bits in patterns:
-        assert len(bits) % 8 == 0, f"Pattern length {len(bits)} is not divisible by 8"
-        # wait_count = int(len(bits)/8)
-        # cocotb.start_soon(check_match(dut, index, wait_count+1))
+        assert len(bits) % throughput == 0, f"Pattern length {len(bits)} is not divisible by 8"
+        wait_count = int(len(bits)/throughput)
+        cocotb.start_soon(check_match(dut, index, wait_count+3))
         for i in range(0, len(bits), 8):
-            byte = int(bits[i:i+8],2)
+            byte = LogicArray('0'*(data_width-throughput)+bits[i:i+throughput],data_width)
             dut.si_tdata.value = byte
             await RisingEdge(dut.ap_clk)
         index = index + 1
